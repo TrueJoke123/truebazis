@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Скрипты для Базиса — TrueBazis</title>
+<meta name="description" content="Скрипты для «Базис-Мебельщик»: проверка модели, сборочные чертежи, DXF, скриншоты видов, 3D-текст, стены по замеру.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="scripts">
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="../">Главная</a> / Скрипты</div>
+      <h1>Скрипты для Базиса</h1>
+      <p class="lead">То, чего не хватает в «Базис-Мебельщик» из коробки. Каждый скрипт я сделал для своей работы и проверил на реальных заказах.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="toolbar">
+        <input type="search" id="q" placeholder="Поиск скрипта…" aria-label="Поиск скрипта">
+        <select id="f" aria-label="Фильтр">
+          <option value="">Все скрипты</option>
+          <option value="free">Бесплатные</option>
+          <option value="paid">Платные</option>
+          <option value="soon">Скоро</option>
+        </select>
+      </div>
+      <div class="grid grid-3" id="list"></div>
+      <div class="empty" id="empty" hidden>Ничего не найдено.</div>
+    </div>
+  </section>
+
+  <section style="background:var(--surface)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Установка</span>
+        <h2>Как установить скрипт</h2>
+      </div>
+      <div class="grid grid-3 steps">
+        <div class="card step"><h3>Скачайте файл</h3><p>Файл .js — на карточке скрипта или в сообщении после покупки.</p></div>
+        <div class="card step"><h3>Положите в папку скриптов</h3><p>Обычно это папка «Scripts» в документах Базиса. Тогда скрипт появится в меню «Скрипты».</p></div>
+        <div class="card step"><h3>Запустите</h3><p>Откройте модель и выберите скрипт в меню. Платный скрипт при первом запуске попросит ключ.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Ключи</span>
+        <h2>Как работает защита платных скриптов</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card"><h3>1. Код компьютера</h3><p>При первом запуске скрипт показывает короткий код вашего компьютера. Скопируйте его и пришлите мне.</p></div>
+        <div class="card"><h3>2. Личный ключ</h3><p>Я отправлю ключ, который подходит только к этому компьютеру. На другом ПК он не сработает.</p></div>
+        <div class="card"><h3>3. Новый компьютер</h3><p>Переезжаете на другой ПК или нужен второй — пришлите новый код, получите новый ключ.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--surface)">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Вопросы</span><h2>Частые вопросы</h2></div>
+      <div class="faq">
+        <details><summary>Какая версия Базиса нужна?</summary><div>Версия с поддержкой JavaScript-скриптов. Напишите свою версию перед покупкой — проверю совместимость.</div></details>
+        <details><summary>Можно поставить один скрипт на два компьютера?</summary><div>Ключ привязан к одному компьютеру. Для второго нужен отдельный ключ — напишите, договоримся.</div></details>
+        <details><summary>Сломался компьютер / переустановил Windows</summary><div>Пришлите новый код компьютера — перевыпущу ключ.</div></details>
+        <details><summary>Будут ли обновления?</summary><div>Да, обновления для купленных скриптов — бесплатно. Новости о версиях публикую на главной.</div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../js/config.js"></script>
+<script src="../js/site.js"></script>
+<script src="../js/data.js"></script>
+<script>
+  (function () {
+    var list = document.getElementById("list"), q = document.getElementById("q"), f = document.getElementById("f"), empty = document.getElementById("empty");
+    function low(s) { return String(s).toLowerCase(); }
+    function render() {
+      var text = low(q.value.trim()), st = f.value;
+      var items = TB_SCRIPTS.filter(function (s) {
+        if (st && s.status !== st) return false;
+        if (!text) return true;
+        return low(s.title + " " + s.short + " " + (s.points || []).join(" ")).indexOf(text) >= 0;
+      });
+      list.innerHTML = items.map(function (s) { return TB_scriptCard(s, true); }).join("");
+      empty.hidden = items.length > 0;
+    }
+    q.addEventListener("input", render);
+    f.addEventListener("change", render);
+    render();
+    if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el) { el.style.borderColor = "var(--accent)"; el.scrollIntoView(); } }
+  })();
+</script>
+</body>
+</html>

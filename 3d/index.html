@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D просмотр модели — TrueBazis</title>
+<meta name="description" content="Модель из Базиса по ссылке: 3D в браузере, чертежи деталей, QR-бирки и чек-лист сборки.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="3d">
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="../">Главная</a> / 3D просмотр</div>
+      <h1>Модель из Базиса — по ссылке</h1>
+      <p class="lead">Одна кнопка в Базисе — и у клиента, сборщика и цеха есть 3D-модель, чертежи деталей и бирки. На телефоне, без установки программ.</p>
+      <div class="btns" style="margin-top:20px">
+        <a class="btn btn-primary" id="qr-demo" href="#" target="_blank" rel="noopener">Открыть пример модели</a>
+        <button class="btn btn-ghost" type="button" data-order="Скрипт BazisQR — хочу подключить">Хочу так же</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:16px">
+    <div class="wrap">
+      <div class="grid grid-3">
+        <div class="card"><h3>3D для клиента</h3><p>Покрутить модель, открыть двери, посмотреть со всех сторон — прямо в мессенджере по ссылке.</p></div>
+        <div class="card"><h3>Чертежи для цеха</h3><p>Каждая деталь — отдельный чертёж с размерами и таблицей отверстий, сторона А и Б.</p></div>
+        <div class="card"><h3>QR-бирки для сборки</h3><p>Печатаете бирки на детали; сборщик сканирует QR — и видит, куда ставить деталь.</p></div>
+        <div class="card"><h3>Спецификация</h3><p>Список деталей и фурнитуры по изделию.</p></div>
+        <div class="card"><h3>Чек-лист сборки</h3><p>Отмечайте собранные детали — прогресс сохраняется на устройстве.</p></div>
+        <div class="card"><h3>Бесплатно</h3><p>Работает на бесплатном хостинге — платить за сервер не нужно.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--surface)">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Как это работает</span><h2>Три шага</h2></div>
+      <div class="grid grid-3 steps">
+        <div class="card step"><h3>Запустите скрипт</h3><p>В Базисе: «Скрипты» → «BazisQR выгрузка».</p></div>
+        <div class="card step"><h3>Получите ссылку</h3><p>Модель загружается на сайт за несколько секунд.</p></div>
+        <div class="card step"><h3>Отправьте</h3><p>Ссылку — клиенту, бирки с QR — в цех.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="../js/config.js"></script>
+<script src="../js/site.js"></script>
+<script>
+  var d = document.getElementById("qr-demo"); if (TB_CONFIG.bazisQrUrl) d.href = TB_CONFIG.bazisQrUrl; else d.remove();
+</script>
+</body>
+</html>

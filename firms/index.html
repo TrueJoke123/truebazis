@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мебельные компании и мастера — TrueBazis</title>
+<meta name="description" content="Каталог мебельных производств, мастеров и конструкторов: услуги и города.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="firms">
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="../">Главная</a> / Компании</div>
+      <h1>Мебельные компании и мастера</h1>
+      <p class="lead">Производства, цеха распила и кромки, сборщики и конструкторы. Найдите исполнителя в своём городе.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="toolbar">
+        <select id="svc" aria-label="Услуга"><option value="">Все услуги</option></select>
+        <select id="city" aria-label="Город"><option value="">Все города</option></select>
+      </div>
+      <div class="grid grid-3" id="list"></div>
+      <div class="soon-box" id="empty" hidden>
+        <span class="tag tag-soon">Каталог наполняется</span>
+        <h3 style="margin-top:14px">Здесь будут мебельные компании и мастера</h3>
+        <p>Вы делаете мебель, пилите, кромите или проектируете? Оставьте заявку — бесплатно добавлю вас в каталог одними из первых.</p>
+        <div class="btns"><button class="btn btn-primary" type="button" data-order="Добавить компанию в каталог">Добавить компанию</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--surface)">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Для компаний</span>
+        <h2>Попасть в каталог</h2>
+        <p class="muted">Напишите название, город, услуги и контакты — я добавлю карточку. Позже можно будет редактировать страницу компании самостоятельно.</p>
+      </div>
+      <div class="panel" style="background:var(--bg)">
+        <form class="form" data-send>
+          <input type="hidden" name="type" value="Заявка в каталог компаний">
+          <div class="field"><label for="f-name">Название компании или имя мастера</label><input id="f-name" name="name" type="text" required></div>
+          <div class="field"><label for="f-city">Город</label><input id="f-city" name="city" type="text" required></div>
+          <div class="field"><label for="f-svc">Услуги</label><input id="f-svc" name="services" type="text" placeholder="Распил, кромка, сборка, проектирование…"></div>
+          <div class="field"><label for="f-contact">Telegram или телефон</label><input id="f-contact" name="contact" type="text" required></div>
+          <button class="btn btn-primary" type="submit" data-label="Отправить">Отправить</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="../js/config.js"></script>
+<script src="../js/site.js"></script>
+<script>
+(function () {
+  // Карточки компаний: { name, city, services: [..], text, contact: "ссылка" }
+  var FIRMS = [];
+
+  var list = document.getElementById("list"), svc = document.getElementById("svc"), city = document.getElementById("city"), empty = document.getElementById("empty");
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }).sort(function (a, b) { return a.localeCompare(b, "ru"); }); }
+  uniq([].concat.apply([], FIRMS.map(function (f) { return f.services; }))).forEach(function (s) { svc.add(new Option(s, s)); });
+  uniq(FIRMS.map(function (f) { return f.city; })).forEach(function (s) { city.add(new Option(s, s)); });
+  function render() {
+    var items = FIRMS.filter(function (f) { return (!svc.value || f.services.indexOf(svc.value) >= 0) && (!city.value || f.city === city.value); });
+    list.innerHTML = items.map(function (f) {
+      return '<article class="card"><span class="muted" style="font-size:14px">' + esc(f.city) + "</span><h3>" + esc(f.name) + "</h3><p>" + esc(f.text || "") + '</p><div class="chips">' +
+        f.services.map(function (s) { return '<span class="tag">' + esc(s) + "</span>"; }).join("") +
+        '</div><div class="card-foot"><a class="btn btn-ghost btn-sm" href="' + esc(f.contact) + '" target="_blank" rel="noopener">Связаться</a></div></article>';
+    }).join("");
+    empty.hidden = items.length > 0;
+  }
+  svc.addEventListener("change", render); city.addEventListener("change", render);
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrueBazis — для проектировщиков корпусной мебели</title>
+<meta name="description" content="Скрипты для «Базис-Мебельщик», обучение и онлайн-инструменты от практика, который прошёл производство от сборки до проектирования.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Базис-Мебельщик · от практика</span>
+        <h1>Для проектировщиков <span>корпусной мебели</span></h1>
+        <p class="lead">Скрипты, которые экономят часы в Базисе, обучение и онлайн-инструменты. Делаю их сам — для своей работы, проверено на реальных заказах.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="scripts/">Смотреть скрипты</a>
+          <a class="btn btn-ghost" href="#about">Об авторе</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>2+ года</b><span>проектирую в Базисе</span></div>
+          <div class="stat"><b>5 участков</b><span>производства прошёл сам</span></div>
+          <div class="stat"><b>Скоро</b><span>курс по Базису</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 480 380" fill="none" font-family="JetBrains Mono, monospace">
+          <!-- корпус шкафа -->
+          <g stroke="var(--ink)" stroke-width="2.2">
+            <rect x="110" y="60" width="240" height="270" fill="var(--surface)"/>
+            <line x1="230" y1="60" x2="230" y2="330"/>
+            <line x1="110" y1="150" x2="230" y2="150"/>
+            <line x1="110" y1="240" x2="230" y2="240"/>
+            <line x1="230" y1="290" x2="350" y2="290"/>
+          </g>
+          <!-- кромка -->
+          <g stroke="var(--accent)" stroke-width="4" stroke-linecap="round">
+            <line x1="112" y1="62" x2="348" y2="62"/>
+            <line x1="112" y1="328" x2="348" y2="328"/>
+          </g>
+          <!-- петли / ручки -->
+          <g fill="var(--accent)">
+            <rect x="240" y="100" width="6" height="40" rx="3"/>
+            <circle cx="122" cy="85" r="5"/><circle cx="122" cy="305" r="5"/>
+          </g>
+          <!-- присадка -->
+          <g fill="var(--blue)">
+            <circle cx="140" cy="150" r="3"/><circle cx="200" cy="150" r="3"/>
+            <circle cx="140" cy="240" r="3"/><circle cx="200" cy="240" r="3"/>
+            <circle cx="260" cy="290" r="3"/><circle cx="320" cy="290" r="3"/>
+          </g>
+          <!-- размеры -->
+          <g stroke="var(--blue)" stroke-width="1.3">
+            <line x1="110" y1="30" x2="350" y2="30"/><line x1="110" y1="22" x2="110" y2="56"/><line x1="350" y1="22" x2="350" y2="56"/>
+            <line x1="390" y1="60" x2="390" y2="330"/><line x1="354" y1="60" x2="398" y2="60"/><line x1="354" y1="330" x2="398" y2="330"/>
+            <line x1="80" y1="60" x2="80" y2="150"/><line x1="72" y1="60" x2="106" y2="60"/><line x1="72" y1="150" x2="106" y2="150"/>
+            <line x1="110" y1="356" x2="230" y2="356"/><line x1="110" y1="334" x2="110" y2="364"/><line x1="230" y1="334" x2="230" y2="364"/>
+          </g>
+          <g fill="var(--blue)">
+            <path d="M110 30l9-3v6zM350 30l-9-3v6zM390 60l-3 9h6zM390 330l-3-9h6zM80 60l-3 9h6zM80 150l-3-9h6zM110 356l9-3v6zM230 356l-9-3v6z"/>
+          </g>
+          <g fill="var(--blue)" font-size="14" font-weight="700" text-anchor="middle">
+            <text x="230" y="24">1200</text>
+            <text x="170" y="374">600</text>
+            <text x="408" y="200" transform="rotate(-90 408 200)">2100</text>
+            <text x="66" y="110" transform="rotate(-90 66 110)">700</text>
+          </g>
+          <!-- метка -->
+          <g>
+            <rect x="268" y="196" width="68" height="26" rx="6" fill="var(--accent)"/>
+            <text x="302" y="214" fill="var(--accent-ink)" font-size="13" font-weight="700" text-anchor="middle">ШК-1</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Новое -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="feature">
+        <div>
+          <span class="tag tag-new">Новое · бесплатно</span>
+          <h2 style="margin:12px 0 8px;font-size:clamp(22px,3vw,30px)">Модель из Базиса — по ссылке и QR-коду</h2>
+          <p>3D-просмотр на телефоне, чертежи деталей с присадкой, QR-бирки и чек-лист сборки. Клиенту и сборщику ничего не нужно устанавливать.</p>
+        </div>
+        <div class="btns">
+          <a class="btn btn-primary" href="3d/">Подробнее</a>
+          <a class="btn btn-ghost" id="qr-demo" href="#" target="_blank" rel="noopener">Открыть пример</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Что здесь есть -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Что здесь есть</span>
+        <h2>Всё для работы конструктора в одном месте</h2>
+      </div>
+      <div class="grid grid-5">
+        <a class="card" href="learn/">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>
+          <h3>Обучение</h3><p>Курс по Базису, основы корпусной мебели и словарь мебельщика.</p>
+        </a>
+        <a class="card" href="scripts/">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg></div>
+          <h3>Скрипты</h3><p>Проверка модели, чертежи, DXF, скриншоты — то, чего нет в Базисе «из коробки».</p>
+        </a>
+        <a class="card" href="services/">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>Онлайн услуги</h3><p>3D по ссылке, замер помещения, присадка — прямо в браузере.</p>
+        </a>
+        <a class="card" href="#fragments">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></div>
+          <h3>Фрагменты</h3><p>Готовые блоки и изделия, которые вставляются в проект.</p>
+        </a>
+        <a class="card" href="#contact">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+          <h3>Помощь практика</h3><p>Разберу ваш проект и подскажу, как сделать быстрее и без ошибок.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Новости -->
+  <section style="background:var(--surface)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Новости</span>
+        <h2>Что нового на сайте</h2>
+      </div>
+      <div class="news" id="news"></div>
+    </div>
+  </section>
+
+  <!-- Скрипты -->
+  <section>
+    <div class="wrap">
+      <div class="section-head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;max-width:none">
+        <div style="max-width:640px">
+          <span class="eyebrow">Скрипты для Базиса</span>
+          <h2>Инструменты, которыми пользуюсь сам</h2>
+        </div>
+        <a class="btn btn-ghost" href="scripts/">Все скрипты →</a>
+      </div>
+      <div class="grid grid-4" id="scripts-preview"></div>
+    </div>
+  </section>
+
+  <!-- Фрагменты -->
+  <section id="fragments" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Каталог</span>
+        <h2>Готовые фрагменты</h2>
+      </div>
+      <div class="soon-box">
+        <span class="tag tag-soon">Скоро будет доступно</span>
+        <h3 style="margin-top:14px">Блоки, ящики, кухонные модули — вставляете и сразу работаете</h3>
+        <p>Собираю библиотеку проверенных фрагментов со всей присадкой и кромкой. Подпишитесь — сообщу, когда откроется.</p>
+        <div class="btns"><button class="btn btn-primary" type="button" data-order="Сообщить о выходе каталога фрагментов">Сообщить о выходе</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Об авторе -->
+  <section id="about" style="background:var(--surface)">
+    <div class="wrap about">
+      <div class="avatar" aria-label="Фото автора появится позже">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      </div>
+      <div>
+        <span class="eyebrow">Об авторе</span>
+        <h2>Знаю мебель не только по экрану</h2>
+        <p>Привет! Я конструктор корпусной мебели и больше двух лет проектирую в «Базис-Мебельщик». До этого прошёл производство своими руками — поэтому, когда рисую модель, сразу думаю о том, как её будут пилить, кромить, присаживать и собирать.</p>
+        <ul class="path">
+          <li>Сборка</li><li>Распил</li><li>Кромка</li><li>Деталировка</li><li>Вакуумный пресс</li><li>Проектирование</li>
+        </ul>
+        <p>Скрипты на этом сайте я писал для своей ежедневной работы: чтобы ошибки находились до цеха, а чертежи и сметы делались за минуты. Теперь делюсь ими с вами.</p>
+        <blockquote>Хорошая модель — та, по которой цех собирает без единого звонка конструктору.</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Курс -->
+  <section id="course">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Курс по Базису</span>
+        <h2>Скоро старт обучения</h2>
+        <p class="muted">Курс от практика: от первой детали до готового заказа для цеха — с присадкой, кромкой, раскроем и чертежами. Оставьте контакт — напишу, когда откроется запись.</p>
+        <a class="btn btn-ghost" href="learn/">Программа обучения →</a>
+      </div>
+      <div class="panel">
+        <form class="form" data-send>
+          <input type="hidden" name="type" value="Запись на курс">
+          <div class="field">
+            <label for="c-contact">Telegram или телефон</label>
+            <input id="c-contact" name="contact" type="text" required placeholder="@ник или +7…">
+          </div>
+          <div class="field">
+            <span class="label">Опыт в мебели</span>
+            <div class="chips">
+              <label><input type="radio" name="experience" value="нет" checked><span>Нет</span></label>
+              <label><input type="radio" name="experience" value="до 1 года"><span>До 1 года</span></label>
+              <label><input type="radio" name="experience" value="1–3 года"><span>1–3 года</span></label>
+              <label><input type="radio" name="experience" value="больше 3 лет"><span>Больше 3 лет</span></label>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit" data-label="Записаться">Записаться</button>
+          <p class="form-note">Никакой рассылки — только одно сообщение о старте.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Как купить -->
+  <section style="background:var(--surface)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Как купить</span>
+        <h2>Четыре простых шага</h2>
+      </div>
+      <div class="grid grid-4 steps">
+        <div class="card step"><h3>Выберите</h3><p>Скрипт или услугу в каталоге.</p></div>
+        <div class="card step"><h3>Оставьте заявку</h3><p>Кнопка «Заказать» или сообщение в Telegram.</p></div>
+        <div class="card step"><h3>Оплатите</h3><p>Переводом на карту или по СБП — пришлю реквизиты.</p></div>
+        <div class="card step"><h3>Получите</h3><p>Файл скрипта и ключ для вашего компьютера.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Вопросы</span>
+        <h2>Частые вопросы</h2>
+      </div>
+      <div class="faq">
+        <details><summary>С какими версиями Базиса работают скрипты?</summary><div>С версиями, которые поддерживают JavaScript-скрипты. Перед покупкой напишите свою версию — подскажу, всё ли заработает.</div></details>
+        <details><summary>Как работает ключ к платному скрипту?</summary><div>Скрипт привязывается к одному компьютеру. При первом запуске он покажет код компьютера — пришлите его мне, и я отправлю ключ. На другом компьютере понадобится новый ключ.</div></details>
+        <details><summary>Можно ли пользоваться скриптами в коммерческих проектах?</summary><div>Да, скрипты для того и сделаны — для работы на реальных заказах.</div></details>
+        <details><summary>Что, если скрипт не подойдёт?</summary><div>Напишите мне — разберёмся вместе и настроим под вашу версию Базиса.</div></details>
+        <details><summary>Будут ли обновления?</summary><div>Да. Об обновлениях пишу в разделе «Новости» и в Telegram.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contact" style="background:var(--surface)">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Контакты</span>
+        <h2>Есть вопрос?</h2>
+        <p class="muted">Пишите — по скриптам, обучению или вашему проекту. Отвечаю сам.</p>
+        <ul class="contact-list" data-contacts></ul>
+      </div>
+      <div class="panel" style="background:var(--bg)">
+        <form class="form" data-send>
+          <input type="hidden" name="type" value="Вопрос">
+          <div class="field">
+            <label for="q-topic">Тема</label>
+            <select id="q-topic" name="topic">
+              <option>Вопрос по скрипту</option>
+              <option>Хочу узнать о старте курса</option>
+              <option>Помощь с проектом</option>
+              <option>Другое</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="q-contact">Telegram или телефон</label>
+            <input id="q-contact" name="contact" type="text" required placeholder="@ник или +7…">
+          </div>
+          <div class="field">
+            <label for="q-text">Сообщение</label>
+            <textarea id="q-text" name="message" required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" data-label="Отправить">Отправить</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+<script src="js/data.js"></script>
+<script>
+  (function () {
+    var C = window.TB_CONFIG, R = window.TB_ROOT;
+    var demo = document.getElementById("qr-demo");
+    if (C.bazisQrUrl) demo.href = C.bazisQrUrl; else demo.remove();
+
+    var months = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+    function fmt(d) { var p = d.split("-"); return +p[2] + " " + months[+p[1] - 1]; }
+    document.getElementById("news").innerHTML = TB_NEWS.map(function (n) {
+      var t = n.link ? '<a href="' + R + n.link + '">' + n.title + "</a>" : n.title;
+      return '<article class="news-item"><time datetime="' + n.date + '">' + fmt(n.date) + "</time><div><h3>" + t + "</h3><p>" + n.text + "</p></div></article>";
+    }).join("");
+
+    document.getElementById("scripts-preview").innerHTML = TB_SCRIPTS.slice(0, 4).map(function (s) { return TB_scriptCard(s, false); }).join("");
+  })();
+</script>
+</body>
+</html>

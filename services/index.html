@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Онлайн услуги — TrueBazis</title>
+<meta name="description" content="Онлайн-инструменты для мебельщиков: 3D-просмотр модели по ссылке, замер помещения, присадка, проверка проекта.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="services">
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="../">Главная</a> / Онлайн услуги</div>
+      <h1>Онлайн услуги</h1>
+      <p class="lead">Инструменты, которые работают прямо в браузере — на компьютере и на телефоне, без установки.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="grid grid-2">
+        <article class="card" id="3d">
+          <div style="display:flex;justify-content:space-between;gap:10px"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg></div><span class="tag tag-free">Бесплатно</span></div>
+          <h3>3D просмотр модели</h3>
+          <p>Выгрузите модель из Базиса скриптом BazisQR — и отправьте клиенту или сборщику ссылку. Внутри: 3D, чертёж каждой детали с присадкой, спецификация, чек-лист сборки и QR-бирки для деталей.</p>
+          <div class="card-foot"><span class="muted" style="font-size:14px">Работает уже сейчас</span><a class="btn btn-primary btn-sm" id="qr-demo" href="#" target="_blank" rel="noopener">Открыть пример</a></div>
+        </article>
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V3h18v18z"/><path d="M3 9h6V3M15 21v-6h6"/></svg></div><span class="tag tag-soon">Скоро</span></div>
+          <h3>Замер помещения</h3>
+          <p>Вносите размеры стен, проёмов, труб и розеток прямо на объекте с телефона. На выходе — план с размерами в PDF и данные для скрипта «Стена по замеру».</p>
+          <div class="card-foot"><span class="muted" style="font-size:14px">В разработке</span><button class="btn btn-ghost btn-sm" type="button" data-order="Сообщить о запуске: Замер помещения">Сообщить о запуске</button></div>
+        </article>
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="7" cy="9" r="1.3" fill="currentColor"/><circle cx="7" cy="15" r="1.3" fill="currentColor"/><circle cx="17" cy="9" r="1.3" fill="currentColor"/><circle cx="17" cy="15" r="1.3" fill="currentColor"/></svg></div><span class="tag tag-soon">Скоро</span></div>
+          <h3>Присадка онлайн</h3>
+          <p>Расставьте отверстия на детали в браузере и получите чертёж для сверловки или файл для станка.</p>
+          <div class="card-foot"><span class="muted" style="font-size:14px">В разработке</span><button class="btn btn-ghost btn-sm" type="button" data-order="Сообщить о запуске: Присадка онлайн">Сообщить о запуске</button></div>
+        </article>
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11l2 2 4-4"/></svg></div><span class="tag tag-new">Услуга</span></div>
+          <h3>Проверка проекта</h3>
+          <p>Пришлите модель .b3d — проверю крепёж, кромку, зазоры и материалы до запуска в цех и пришлю список замечаний.</p>
+          <div class="card-foot"><span class="muted" style="font-size:14px">Цена уточняется</span><button class="btn btn-primary btn-sm" type="button" data-order="Услуга: проверка проекта">Заказать</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--surface)">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Вопросы</span><h2>Частые вопросы</h2></div>
+      <div class="faq">
+        <details><summary>Нужно ли что-то устанавливать клиенту?</summary><div>Нет. 3D-просмотр открывается по ссылке в обычном браузере, в том числе на телефоне.</div></details>
+        <details><summary>Кто видит мою модель?</summary><div>Тот, у кого есть ссылка. Ссылку не найти поиском — делитесь ею только с теми, кому нужно.</div></details>
+        <details><summary>Сколько стоит?</summary><div>3D-просмотр сейчас бесплатный. Цены на остальные услуги появятся при запуске.</div></details>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="../js/config.js"></script>
+<script src="../js/site.js"></script>
+<script>
+  var d = document.getElementById("qr-demo"); if (TB_CONFIG.bazisQrUrl) d.href = TB_CONFIG.bazisQrUrl; else d.remove();
+</script>
+</body>
+</html>
