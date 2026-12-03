@@ -2,6 +2,7 @@
 // status: "free" — бесплатно, "paid" — платный, "soon" — скоро.
 // price / oldPrice — число в рублях или null («цена уточняется»).
 // file — путь к файлу для скачивания (от корня сайта) или "".
+// video — ссылка на ролик (YouTube, Rutube или ссылка для встраивания VK) или "" — тогда «Видео скоро».
 window.TB_SCRIPTS = [
   {
     id: "analiz", title: "Анализ модели+", status: "paid", price: null, oldPrice: null, version: "1.0", file: "",
@@ -52,6 +53,11 @@ window.TB_SCRIPTS = [
   }
 ];
 
+// Мои проекты для блока «Работы» на главной.
+// { title: "Кухня 3,2 м", text: "ЛДСП Egger, фасады МДФ", link: "ссылка на 3D (BazisQR)", image: "files/works/kuhnya.jpg" }
+// Пока пусто — показываются заглушки. Клиентские данные (ФИО, телефон, адрес) в модели не публиковать!
+window.TB_WORKS = [];
+
 window.TB_NEWS = [
   { date: "2026-12-03", title: "«Анализ модели+» — доступен для заказа", text: "Расширенная проверка модели и мини-смета. Ключ привязывается к вашему компьютеру.", link: "scripts/#analiz" },
   { date: "2026-12-03", title: "Открытие сайта TrueBazis", text: "Запустил сайт: здесь будут мои скрипты для Базиса, обучение и онлайн-инструменты.", link: "" },
@@ -82,10 +88,13 @@ window.TB_scriptCard = function (s, full) {
   else if (s.status === "paid") btn = '<button class="btn btn-primary btn-sm" type="button" data-order="Скрипт «' + s.title + '»">Заказать</button>';
   else if (s.demo && C[s.demo]) btn = '<a class="btn btn-ghost btn-sm" href="' + C[s.demo] + '" target="_blank" rel="noopener">Открыть пример</a>';
   else btn = '<button class="btn btn-ghost btn-sm" type="button" data-order="Сообщить о выходе: «' + s.title + '»">Сообщить о выходе</button>';
+  var vid = s.video
+    ? '<button class="link-btn" type="button" data-video="' + s.video + '" data-title="' + s.title + '">▶ Смотреть видео</button>'
+    : '<span class="muted" style="font-size:13px">▶ Видео скоро</span>';
   var pts = full && s.points ? '<ul style="margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:15px">' + s.points.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>" : "";
   return '<article class="card" id="' + s.id + '">' +
     '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div class="card-icon">' + (window.TB_SCRIPT_ICONS[s.icon] || "") + "</div>" + tag + "</div>" +
     "<h3>" + s.title + (s.version ? ' <span class="muted mono" style="font-size:13px;font-weight:500">v' + s.version + "</span>" : "") + "</h3>" +
-    "<p>" + s.short + "</p>" + pts +
+    "<p>" + s.short + "</p>" + pts + (full ? '<div style="margin-top:2px">' + vid + "</div>" : "") +
     '<div class="card-foot">' + price + btn + "</div></article>";
 };

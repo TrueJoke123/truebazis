@@ -16,5 +16,9 @@ window.TB_CONFIG = {
   formEndpoint: "",
 
   // Сайт BazisQR (3D-просмотр модели по ссылке)
-  bazisQrUrl: "https://truejoke123.github.io/bazis-qr/"
+  bazisQrUrl: "https://truejoke123.github.io/bazis-qr/",
+
+  // Модель-пример для первого экрана (кнопка «Покрутить в 3D»). Пусто — кнопки нет.
+  // Не ставьте сюда клиентский заказ с ФИО/телефоном — выгрузите отдельную демо-модель.
+  demoModelUrl: "https://truejoke123.github.io/bazis-qr/?m=test-shkaf"
 };

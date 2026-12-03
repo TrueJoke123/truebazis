@@ -30,9 +30,15 @@
           <div class="stat"><b>5 участков</b><span>производства прошёл сам</span></div>
           <div class="stat"><b>Скоро</b><span>курс по Базису</span></div>
         </div>
+        <ul class="compat" aria-label="Совместимость">
+          <li>Проверено в Базис-Мебельщик 2022</li>
+          <li>Windows 10 / 11</li>
+          <li>3D — в любом браузере и на телефоне</li>
+          <li>Без установки программ у клиента</li>
+        </ul>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 480 380" fill="none" font-family="JetBrains Mono, monospace">
+      <div class="hero-art" id="hero-art">
+        <svg viewBox="0 0 480 380" fill="none" font-family="JetBrains Mono, monospace" aria-hidden="true">
           <!-- корпус шкафа -->
           <g stroke="var(--ink)" stroke-width="2.2">
             <rect x="110" y="60" width="240" height="270" fill="var(--surface)"/>
@@ -79,6 +85,10 @@
             <text x="302" y="214" fill="var(--accent-ink)" font-size="13" font-weight="700" text-anchor="middle">ШК-1</text>
           </g>
         </svg>
+        <button class="btn btn-primary btn-sm hero-3d-btn" type="button" id="hero-3d" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>
+          Покрутить в 3D
+        </button>
       </div>
     </div>
   </section>
@@ -132,6 +142,58 @@
     </div>
   </section>
 
+  <!-- Как это работает -->
+  <section id="how" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Как это работает</span>
+        <h2>Три шага — и скрипт работает</h2>
+      </div>
+      <div class="grid grid-3 how">
+        <div class="card">
+          <div class="how-pic" aria-hidden="true">
+            <svg viewBox="0 0 160 90" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="40" y="10" width="80" height="62" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+              <path d="M80 24v28M68 42l12 12 12-12" stroke="var(--accent)" stroke-width="5"/>
+              <rect x="56" y="60" width="48" height="5" rx="2.5" fill="var(--accent)"/>
+              <text x="80" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--muted)" stroke="none">скрипт.js</text>
+            </svg>
+          </div>
+          <h3>1. Скачайте скрипт</h3>
+          <p>Бесплатный — сразу с сайта, платный — файлом после оплаты. Положите его в папку скриптов Базиса.</p>
+        </div>
+        <div class="card">
+          <div class="how-pic" aria-hidden="true">
+            <svg viewBox="0 0 160 90" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="14" y="8" width="132" height="74" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+              <path d="M14 22h132" stroke="var(--line)" stroke-width="2"/>
+              <rect x="22" y="13" width="26" height="5" rx="2" fill="var(--accent)"/>
+              <rect x="22" y="26" width="50" height="40" rx="3" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+              <path d="M28 34h36M28 42h30M28 50h34M28 58h24" stroke="var(--accent-2)" stroke-width="2.5"/>
+              <rect x="92" y="34" width="34" height="40" fill="none" stroke="var(--ink)" stroke-width="2"/>
+              <path d="M109 34v40M92 54h17" stroke="var(--ink)" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>2. Запустите в Базисе</h3>
+          <p>Меню «Скрипты» → нужный скрипт. Платный при первом запуске покажет код компьютера — пришлите его, получите ключ.</p>
+        </div>
+        <div class="card">
+          <div class="how-pic" aria-hidden="true">
+            <svg viewBox="0 0 160 90" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="24" y="10" width="72" height="70" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+              <path d="M36 28l6 6 10-10M36 46l6 6 10-10M36 64l6 6 10-10" stroke="var(--ok)" stroke-width="3"/>
+              <path d="M60 30h26M60 48h22M60 66h24" stroke="var(--muted)" stroke-width="2.5"/>
+              <rect x="104" y="26" width="38" height="54" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+              <path d="M123 40l-10 6v12l10 6 10-6V46z" stroke="var(--accent)" stroke-width="2.2"/>
+            </svg>
+          </div>
+          <h3>3. Получите результат</h3>
+          <p>Ошибки найдены до цеха, чертёж или смета готовы за минуты, клиент смотрит 3D по ссылке на телефоне.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Новости -->
   <section style="background:var(--surface)">
     <div class="wrap">
@@ -154,6 +216,18 @@
         <a class="btn btn-ghost" href="scripts/">Все скрипты →</a>
       </div>
       <div class="grid grid-4" id="scripts-preview"></div>
+    </div>
+  </section>
+
+  <!-- Работы -->
+  <section id="works" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Работы</span>
+        <h2>Мои проекты</h2>
+        <p class="muted">Реальные заказы, сделанные в Базисе. Каждый можно открыть в 3D и покрутить.</p>
+      </div>
+      <div class="grid grid-3" id="works-list"></div>
     </div>
   </section>
 
@@ -253,6 +327,10 @@
         <details><summary>Можно ли пользоваться скриптами в коммерческих проектах?</summary><div>Да, скрипты для того и сделаны — для работы на реальных заказах.</div></details>
         <details><summary>Что, если скрипт не подойдёт?</summary><div>Напишите мне — разберёмся вместе и настроим под вашу версию Базиса.</div></details>
         <details><summary>Будут ли обновления?</summary><div>Да. Об обновлениях пишу в разделе «Новости» и в Telegram.</div></details>
+        <details><summary>Я сменил компьютер или переустановил Windows — что делать?</summary><div>Запустите скрипт на новом компьютере, он покажет новый код — пришлите его мне, и я выдам новый ключ.</div></details>
+        <details><summary>Нужен ли интернет для работы скрипта?</summary><div>Нет. Скрипт работает внутри Базиса без интернета — и при активации тоже: код и ключ вы просто пересылаете сообщением.</div></details>
+        <details><summary>Нужно ли клиенту что-то устанавливать, чтобы посмотреть 3D?</summary><div>Нет. 3D-модель открывается по ссылке в обычном браузере — на компьютере или телефоне, без регистрации.</div></details>
+        <details><summary>Можно попробовать перед покупкой?</summary><div>Напишите мне — покажу, как скрипт работает на вашей модели, и проверим, подходит ли он под вашу версию Базиса.</div></details>
       </div>
     </div>
   </section>
@@ -310,6 +388,30 @@
     }).join("");
 
     document.getElementById("scripts-preview").innerHTML = TB_SCRIPTS.slice(0, 4).map(function (s) { return TB_scriptCard(s, false); }).join("");
+
+    // 3D-пример на первом экране: грузим только по нажатию (просмотрщик тяжёлый)
+    var art = document.getElementById("hero-art"), b3d = document.getElementById("hero-3d");
+    if (C.demoModelUrl) {
+      b3d.hidden = false;
+      b3d.addEventListener("click", function () {
+        art.classList.add("live");
+        art.innerHTML = '<iframe src="' + C.demoModelUrl + '" title="3D-модель из Базиса" allow="fullscreen" loading="lazy"></iframe>' +
+          '<div class="live-bar"><span class="muted">Крутите мышью или пальцем</span><a href="' + C.demoModelUrl + '" target="_blank" rel="noopener">На весь экран ↗</a></div>';
+      });
+    }
+
+    // Работы
+    var houseIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h8M14 9v2"/></svg>';
+    var works = window.TB_WORKS || [];
+    document.getElementById("works-list").innerHTML = works.length
+      ? works.map(function (w) {
+          return '<article class="card"><div class="work-img">' + (w.image ? '<img src="' + R + w.image + '" alt="' + w.title + '" loading="lazy">' : houseIcon) + "</div>" +
+            "<h3>" + w.title + "</h3><p>" + (w.text || "") + "</p>" +
+            (w.link ? '<div class="card-foot"><a class="btn btn-ghost btn-sm" href="' + w.link + '" target="_blank" rel="noopener">Открыть в 3D</a></div>' : "") + "</article>";
+        }).join("")
+      : ["Шкаф-купе", "Кухня", "Прихожая"].map(function (t) {
+          return '<article class="card placeholder"><div class="work-img">' + houseIcon + '</div><h3>' + t + '</h3><p>Скоро здесь появится проект с 3D-просмотром.</p></article>';
+        }).join("");
   })();
 </script>
 </body>

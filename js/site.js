@@ -110,9 +110,27 @@
     '<li><a href="' + ROOT + 'firms/">Компании</a></li></ul></div>' +
     "<div><h4>Связь</h4><ul>" + tgLink +
     '<li><a href="' + ROOT + '#contact">Контакты</a></li><li><a href="' + ROOT + 'learn/slovar.html">Словарь мебельщика</a></li></ul></div>' +
+    "<div><h4>Документы</h4><ul>" +
+    '<li><a href="' + ROOT + 'docs/oferta.html">Оферта</a></li>' +
+    '<li><a href="' + ROOT + 'docs/privacy.html">Политика обработки персональных данных</a></li></ul></div>' +
     "</div>" +
     '<div class="copy">© ' + new Date().getFullYear() + " TrueBazis. «Базис-Мебельщик» — продукт компании «Базис-Центр»; сайт не связан с разработчиком программы.</div></div>";
   document.body.appendChild(footer);
+
+  // ---------- Согласие на обработку персональных данных (152-ФЗ) — в каждой форме ----------
+  var consentN = 0;
+  function addConsent(form) {
+    if (form.querySelector(".consent")) return;
+    var id = "consent-" + (++consentN);
+    var box = document.createElement("label");
+    box.className = "consent";
+    box.setAttribute("for", id);
+    box.innerHTML = '<input type="checkbox" id="' + id + '" name="consent" value="да" required>' +
+      '<span>Согласен на <a href="' + ROOT + 'docs/privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span>';
+    var btn = form.querySelector("[type=submit]");
+    form.insertBefore(box, btn);
+  }
+  document.querySelectorAll("form[data-send]").forEach(addConsent);
 
   // ---------- Модальные окна ----------
   var modalBg = null, lastFocus = null;
@@ -132,6 +150,7 @@
     modalBg.addEventListener("click", function (e) { if (e.target === modalBg || e.target.closest(".modal-x")) closeModal(); });
     document.body.appendChild(modalBg);
     document.body.style.overflow = "hidden";
+    modalBg.querySelectorAll("form[data-send]").forEach(addConsent);
     var f = modalBg.querySelector("input, select, textarea, button:not(.modal-x)") || modalBg.querySelector(".modal-x");
     if (f) f.focus();
     return modalBg.querySelector(".modal");
@@ -182,6 +201,23 @@
       (notify ? "" : '<div class="field"><label for="o-comment">Комментарий</label><textarea id="o-comment" name="comment" placeholder="Версия Базиса, вопросы"></textarea></div>') +
       '<button class="btn btn-primary" type="submit" data-label="' + label + '">' + label + "</button>" +
       '<p class="form-note">' + (notify ? "Напишу один раз, когда будет готово. Без рассылок." : "Оплата — после того, как я свяжусь с вами и уточню детали.") + "</p></form>");
+  });
+
+  // Видео: кнопки с data-video="ссылка" (YouTube, VK Видео, Rutube)
+  function embedUrl(u) {
+    var m = /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{6,})/.exec(u);
+    if (m) return "https://www.youtube-nocookie.com/embed/" + m[1];
+    m = /rutube\.ru\/video\/([\w]+)/.exec(u);
+    if (m) return "https://rutube.ru/play/embed/" + m[1];
+    return u; // VK и другие — вставляйте ссылку для встраивания (video_ext.php…)
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-video]");
+    if (!b) return;
+    e.preventDefault();
+    var m = openModal(b.getAttribute("data-title") || "Видео",
+      '<div class="video"><iframe src="' + esc(embedUrl(b.getAttribute("data-video"))) + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>');
+    m.classList.add("modal-wide");
   });
 
   // ---------- Кнопка «Помощь» ----------
