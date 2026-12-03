@@ -1,5 +1,11 @@
 {
   "folder": "home-pc-eactp8up",
-  "hero": "",
-  "items": []
+  "hero": "sanuzel",
+  "items": [
+    {
+      "id": "sanuzel",
+      "title": "Санузел",
+      "note": ""
+    }
+  ]
 }
