@@ -1,45 +1,47 @@
-/* TrueBazis — общий стиль. Цвета — токены, тёмная тема ниже. */
-/* Палитра общая с облаком Bazis3D: сине-фиолетовый градиент */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/* TrueBazis — общий стиль. Цвета — токены. Тёмная тема в стиле Supabase по умолчанию. */
 :root {
-  --bg: #f3f5fa;
-  --surface: #ffffff;
-  --surface-2: #e9edf6;
-  --ink: #141a26;
-  --muted: #677187;
-  --line: #dfe4ee;
-  --accent: #4f6bff;
-  --accent-2: #9a5cff;
-  --accent-soft: #e7ecff;
-  --accent-ink: #ffffff;
-  --grad: linear-gradient(135deg, #4f6bff 0%, #9a5cff 100%);
-  --blue: #4f6bff;        /* линии чертежа */
-  --blue-soft: #e3ecf5;
-  --ok: #1fa365;
-  --ok-soft: #e1f2e7;
-  --shadow: 0 10px 30px rgba(24,34,64,.10), 0 2px 6px rgba(24,34,64,.05);
-  --radius: 14px;
+  /* Тёмная тема (по умолчанию) — палитра как в консоли Supabase */
+  --bg: #171717;
+  --surface: #1e1e1e;
+  --surface-2: #262626;
+  --ink: #ededed;
+  --muted: #9a9a9a;
+  --line: #2b2b2b;
+  --accent: #3ecf8e;
+  --accent-2: #3ecf8e;
+  --accent-soft: #15271e;
+  --accent-ink: #0b1f15;       /* тёмный текст на зелёном */
+  --grad: linear-gradient(135deg, #3ecf8e 0%, #2bb178 100%);
+  --blue: #7bbfa6;             /* линии чертежа */
+  --blue-soft: #15271e;
+  --ok: #3ecf8e;
+  --ok-soft: #15271e;
+  --shadow: 0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.35);
+  --radius: 10px;
   --max: 1160px;
-  --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b0f18; --surface: #151c2b; --surface-2: #111725; --ink: #e9edf6; --muted: #8b95ab;
-    --line: #243047; --accent: #6d8bff; --accent-2: #b06dff; --accent-soft: #1d2440; --accent-ink: #0b0f18;
-    --grad: linear-gradient(135deg, #6d8bff 0%, #b06dff 100%);
-    --blue: #7fb0de; --blue-soft: #1d2a37; --ok: #4fd08a; --ok-soft: #10231a;
-    --shadow: 0 10px 30px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.3);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0b0f18; --surface: #151c2b; --surface-2: #111725; --ink: #e9edf6; --muted: #8b95ab;
-  --line: #243047; --accent: #6d8bff; --accent-2: #b06dff; --accent-soft: #1d2440; --accent-ink: #0b0f18;
-  --grad: linear-gradient(135deg, #6d8bff 0%, #b06dff 100%);
-  --blue: #7fb0de; --blue-soft: #1d2a37; --ok: #4fd08a; --ok-soft: #10231a;
-  --shadow: 0 10px 30px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.3);
   color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #fbfbfb;
+  --surface-2: #f4f4f4;
+  --ink: #1c1c1c;
+  --muted: #6b7280;
+  --line: #e6e6e6;
+  --accent: #3ecf8e;
+  --accent-2: #15935d;         /* читаемый зелёный для ссылок на светлом */
+  --accent-soft: #e6f8f0;
+  --accent-ink: #06281a;
+  --grad: linear-gradient(135deg, #3ecf8e 0%, #24b47e 100%);
+  --blue: #15935d;
+  --blue-soft: #e6f8f0;
+  --ok: #15935d;
+  --ok-soft: #e6f8f0;
+  --shadow: 0 1px 2px rgba(16,24,40,.06), 0 10px 24px rgba(16,24,40,.06);
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -72,9 +74,10 @@ section { padding: 56px 0; }
 
 /* ---------- Объявление и шапка ---------- */
 .promo {
-  background: var(--ink); color: var(--bg); font-size: 14px; text-align: center; padding: 8px 16px;
+  background: var(--surface-2); color: var(--ink); font-size: 14px; text-align: center; padding: 9px 16px;
+  border-bottom: 1px solid var(--line);
 }
-.promo a { color: inherit; font-weight: 700; }
+.promo a { color: var(--accent); font-weight: 600; }
 .header {
   position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
@@ -117,8 +120,8 @@ section { padding: 56px 0; }
   border: 1px solid transparent; transition: transform .1s, background .15s, border-color .15s;
 }
 .btn:active { transform: translateY(1px); }
-.btn-primary { background: var(--grad); color: #fff; border: 0; box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent); }
-.btn-primary:hover { filter: brightness(1.08); color: #fff; }
+.btn-primary { background: var(--grad); color: var(--accent-ink); border: 0; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.btn-primary:hover { filter: brightness(1.08); color: var(--accent-ink); }
 .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
 .btn-ghost:hover { border-color: var(--accent); color: var(--ink); }
 .btn-sm { min-height: 38px; padding: 0 14px; font-size: 14px; border-radius: 10px; }
@@ -384,7 +387,7 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
 }
 .acc-btn:hover { border-color: var(--accent); }
 .acc-btn svg { width: 18px; height: 18px; }
-.acc-btn.is-admin { background: var(--grad); color: #fff; border: 0; }
+.acc-btn.is-admin { background: var(--grad); color: var(--accent-ink); border: 0; }
 .acc-btn .adm { font-size: 11px; font-weight: 800; background: rgba(255,255,255,.25); padding: 1px 6px; border-radius: 6px; }
 @media (max-width: 1080px) { .acc-btn .nm { display: none; } .acc-btn { padding: 0 11px; } }
 
@@ -399,14 +402,14 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
 .work-admin .muted { font-size: 14px; }
 .work-del { margin-left: auto; }
 .card .star { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; display: grid; place-items: center; }
-.card .star.on { background: var(--grad); border: 0; color: #fff; }
+.card .star.on { background: var(--grad); border: 0; color: var(--accent-ink); }
 .card { position: relative; }
 .pick-list { display: grid; gap: 8px; max-height: 50vh; overflow: auto; margin: 8px 0; }
 .pick-row { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
 .pick-row b { flex: 1; min-width: 0; font-weight: 600; }
 .pick-row .star { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; display: grid; place-items: center; }
 .pick-row .star svg { width: 18px; height: 18px; }
-.pick-row .star.on { background: var(--grad); border: 0; color: #fff; }
+.pick-row .star.on { background: var(--grad); border: 0; color: var(--accent-ink); }
 .kbd { font-family: var(--mono); font-size: 13px; background: var(--surface-2); padding: 2px 6px; border-radius: 5px; }
 
 /* карточка «Добавить работу» (видна только админу) */
@@ -415,5 +418,5 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
 .card.work-add .plus { font-size: 30px; line-height: 1; font-weight: 700; color: var(--accent); }
 .card.work-add b { font-size: 16px; }
 .card.work-add .muted { font-size: 13px; }
-.badge-admin { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; background: var(--grad); color: #fff; padding: 2px 8px; border-radius: 6px; vertical-align: middle; }
+.badge-admin { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; background: var(--grad); color: var(--accent-ink); padding: 2px 8px; border-radius: 6px; vertical-align: middle; }
 hr.sep { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
