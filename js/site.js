@@ -201,7 +201,8 @@
 
   // Шапка вставлена скриптом — после этого заново прокручиваем к якорю (#about, #contact)
   if (location.hash.length > 1) {
-    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var target = null;
+    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { }
     if (target) setTimeout(function () { target.scrollIntoView(); }, 0);
   }
 })();
