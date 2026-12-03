@@ -4,7 +4,7 @@
 // file — путь к файлу для скачивания (от корня сайта) или "".
 window.TB_SCRIPTS = [
   {
-    id: "analiz", title: "Анализ модели+", status: "soon", price: null, oldPrice: null, version: "1.0", file: "",
+    id: "analiz", title: "Анализ модели+", status: "paid", price: null, oldPrice: null, version: "1.0", file: "",
     icon: "check",
     short: "Расширенная проверка модели перед запуском в производство и мини-смета.",
     points: [
@@ -53,9 +53,9 @@ window.TB_SCRIPTS = [
 ];
 
 window.TB_NEWS = [
+  { date: "2026-12-03", title: "«Анализ модели+» — доступен для заказа", text: "Расширенная проверка модели и мини-смета. Ключ привязывается к вашему компьютеру.", link: "scripts/#analiz" },
   { date: "2026-12-03", title: "Открытие сайта TrueBazis", text: "Запустил сайт: здесь будут мои скрипты для Базиса, обучение и онлайн-инструменты.", link: "" },
   { date: "2026-11-25", title: "BazisQR — модель по ссылке", text: "Выгрузка модели из Базиса на сайт: 3D, чертежи деталей, QR-бирки и чек-лист сборки.", link: "services/" },
-  { date: "2026-11-25", title: "Анализ модели+", text: "Скрипт расширенной проверки модели и мини-сметы. Скоро будет доступен.", link: "scripts/#analiz" }
 ];
 
 window.TB_SCRIPT_ICONS = {
