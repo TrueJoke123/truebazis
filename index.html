@@ -376,10 +376,7 @@
 <script src="js/data.js"></script>
 <script>
   (function () {
-    var C = window.TB_CONFIG, R = window.TB_ROOT;
-    var demo = document.getElementById("qr-demo");
-    if (C.bazisQrUrl) demo.href = C.bazisQrUrl; else demo.remove();
-
+    var R = window.TB_ROOT;
     var months = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
     function fmt(d) { var p = d.split("-"); return +p[2] + " " + months[+p[1] - 1]; }
     document.getElementById("news").innerHTML = TB_NEWS.map(function (n) {
@@ -389,29 +386,9 @@
 
     document.getElementById("scripts-preview").innerHTML = TB_SCRIPTS.slice(0, 4).map(function (s) { return TB_scriptCard(s, false); }).join("");
 
-    // 3D-пример на первом экране: грузим только по нажатию (просмотрщик тяжёлый)
-    var art = document.getElementById("hero-art"), b3d = document.getElementById("hero-3d");
-    if (C.demoModelUrl) {
-      b3d.hidden = false;
-      b3d.addEventListener("click", function () {
-        art.classList.add("live");
-        art.innerHTML = '<iframe src="' + C.demoModelUrl + '" title="3D-модель из Базиса" allow="fullscreen" loading="lazy"></iframe>' +
-          '<div class="live-bar"><span class="muted">Крутите мышью или пальцем</span><a href="' + C.demoModelUrl + '" target="_blank" rel="noopener">На весь экран ↗</a></div>';
-      });
-    }
-
-    // Работы
-    var houseIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h8M14 9v2"/></svg>';
-    var works = window.TB_WORKS || [];
-    document.getElementById("works-list").innerHTML = works.length
-      ? works.map(function (w) {
-          return '<article class="card"><div class="work-img">' + (w.image ? '<img src="' + R + w.image + '" alt="' + w.title + '" loading="lazy">' : houseIcon) + "</div>" +
-            "<h3>" + w.title + "</h3><p>" + (w.text || "") + "</p>" +
-            (w.link ? '<div class="card-foot"><a class="btn btn-ghost btn-sm" href="' + w.link + '" target="_blank" rel="noopener">Открыть в 3D</a></div>' : "") + "</article>";
-        }).join("")
-      : ["Шкаф-купе", "Кухня", "Прихожая"].map(function (t) {
-          return '<article class="card placeholder"><div class="work-img">' + houseIcon + '</div><h3>' + t + '</h3><p>Скоро здесь появится проект с 3D-просмотром.</p></article>';
-        }).join("");
+    // Пример в 3D на первом экране и раздел «Работы» — из вашего облака Bazis3D
+    // (кнопкой «Войти» → «Управление работами» вы добавляете их сами).
+    if (window.TB_initHome) window.TB_initHome();
   })();
 </script>
 </body>
