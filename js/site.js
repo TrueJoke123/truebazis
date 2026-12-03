@@ -203,6 +203,8 @@
   if (location.hash.length > 1) {
     var target = null;
     try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { }
-    if (target) setTimeout(function () { target.scrollIntoView(); }, 0);
+    var jump = function () { try { target.scrollIntoView({ behavior: "instant", block: "start" }); } catch (e) { target.scrollIntoView(); } };
+    // браузер сам прокручивает к якорю после загрузки (плавно) — повторяем после него мгновенно
+    if (target) { setTimeout(jump, 0); window.addEventListener("load", function () { setTimeout(jump, 50); }); }
   }
 })();
