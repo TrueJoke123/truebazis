@@ -173,13 +173,15 @@
     if (!b) return;
     e.preventDefault();
     var what = b.getAttribute("data-order");
-    openModal("Оформление заявки",
-      '<p class="muted">' + esc(what) + "</p>" +
-      '<form class="form" data-send><input type="hidden" name="type" value="Заказ"><input type="hidden" name="item" value="' + esc(what) + '">' +
+    var notify = /^Сообщить/.test(what);       // «Сообщить о выходе / о запуске» — подписка, а не заказ
+    var label = notify ? "Сообщить мне" : "Отправить заявку";
+    openModal(notify ? (what.match(/^Сообщить о (выходе|запуске)/) || ["Сообщить о выходе"])[0] : "Оформление заявки",
+      '<p class="muted">' + esc(what.replace(/^Сообщить о (выходе|запуске):?\s*/, "")) + "</p>" +
+      '<form class="form" data-send><input type="hidden" name="type" value="' + (notify ? "Подписка" : "Заказ") + '"><input type="hidden" name="item" value="' + esc(what) + '">' +
       '<div class="field"><label for="o-contact">Telegram или телефон</label><input id="o-contact" name="contact" type="text" required placeholder="@ник или +7…"></div>' +
-      '<div class="field"><label for="o-comment">Комментарий</label><textarea id="o-comment" name="comment" placeholder="Версия Базиса, вопросы"></textarea></div>' +
-      '<button class="btn btn-primary" type="submit" data-label="Отправить заявку">Отправить заявку</button>' +
-      '<p class="form-note">Оплата — после того, как я свяжусь с вами и уточню детали.</p></form>');
+      (notify ? "" : '<div class="field"><label for="o-comment">Комментарий</label><textarea id="o-comment" name="comment" placeholder="Версия Базиса, вопросы"></textarea></div>') +
+      '<button class="btn btn-primary" type="submit" data-label="' + label + '">' + label + "</button>" +
+      '<p class="form-note">' + (notify ? "Напишу один раз, когда будет готово. Без рассылок." : "Оплата — после того, как я свяжусь с вами и уточню детали.") + "</p></form>");
   });
 
   // ---------- Кнопка «Помощь» ----------

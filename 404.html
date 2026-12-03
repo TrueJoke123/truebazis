@@ -13,6 +13,10 @@
 </style>
 </head>
 <body>
-  <div><b>404</b><p>Такой страницы нет — возможно, она переехала.</p><p><a href="/">На главную TrueBazis</a></p></div>
+  <div><b>404</b><p>Такой страницы нет — возможно, она переехала.</p><p><a id="home" href="/">На главную TrueBazis</a></p></div>
+  <script>
+    // На github.io сайт лежит в /truebazis/, на своём домене — в корне
+    if (location.pathname.indexOf("/truebazis/") === 0) document.getElementById("home").href = "/truebazis/";
+  </script>
 </body>
 </html>
